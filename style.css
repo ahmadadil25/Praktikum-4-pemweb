@@ -1,0 +1,188 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8fafc; /* Slate 50 */
+}
+
+/* Smooth Transitions */
+.card-hover {
+    transition: all 0.3s ease;
+}
+.card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom Modern Checkbox */
+.custom-checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    cursor: pointer;
+    accent-color: #10b981; /* Emerald 500 */
+    transition: all 0.2s;
+}
+
+/* Strikethrough Animation */
+.text-strike {
+    text-decoration: line-through;
+    color: #94a3b8; /* Slate 400 */
+    transition: color 0.3s ease;
+}
+
+/* Floating Action Button (Mobile Only) */
+.fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background-color: #4f46e5; /* Indigo 600 */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+    transition: all 0.3s ease;
+    z-index: 50;
+}
+.fab:hover {
+    background-color: #4338ca;
+    transform: scale(1.05);
+}
+
+@media (min-width: 768px) {
+    .fab { display: none; } /* Sembunyikan FAB di Desktop */
+}
+
+/* =========================================
+   UI Motion & Animations
+   ========================================= */
+
+/* 1. Page Load & Stagger Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-stagger {
+    opacity: 0; /* Disembunyikan dulu sebelum di-trigger oleh JS */
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 2. Form/Modal Entry Animation (Untuk create.php & edit.php) */
+@keyframes formPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.form-animate-in {
+    animation: formPopIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3. Delete Animation (Fade-out + Slide-right) */
+.slide-out-right {
+    animation: slideOutRight 0.3s ease-in forwards !important;
+    pointer-events: none; /* Cegah klik ganda saat animasi berjalan */
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+/* 4. Smooth State Transitions (Checkbox, Strikethrough, Card Background) */
+.card-transition {
+    transition: background-color 0.4s ease, opacity 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.text-strike {
+    position: relative;
+    display: inline-block;
+    color: #94a3b8;
+    transition: color 0.4s ease;
+}
+
+/* Garis coret animasi */
+.text-strike::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 2px;
+    background-color: #94a3b8;
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Saat belum selesai, sembunyikan garis coret */
+.text-normal::after {
+    transform: scaleX(0);
+}
+
+/* 5. Button Hover & Active States */
+.btn-animate {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-animate:hover {
+    transform: translateY(-2px) scale(1.02);
+}
+.btn-animate:active {
+    transform: translateY(1px) scale(0.98); /* Tap feedback */
+}
+
+/* Ripple Effect (Button) */
+.ripple-btn {
+    position: relative;
+    overflow: hidden;
+}
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-animation 0.6s linear;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* 6. Mobile FAB Bounce */
+@keyframes fabBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+.fab {
+    animation: fabBounce 2s ease-in-out infinite;
+}
+.fab:active {
+    animation: none;
+    transform: scale(0.9);
+}
